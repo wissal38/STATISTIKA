@@ -1,0 +1,8 @@
+<div class="gauge-widget">
+  <div class="gauge-semi" [ngStyle]="arcStyle">
+    <div class="gauge-needle" [style.transform]="'rotate(' + needleRotation + 'deg)'" [style.background]="gaugeColor"></div>
+    <div class="gauge-center-dot" [style.background]="gaugeColor"></div>
+  </div>
+  <div class="gauge-value" [style.color]="gaugeColor">{{ percent }}%</div>
+  <div class="gauge-label">{{ label }}</div>
+</div>

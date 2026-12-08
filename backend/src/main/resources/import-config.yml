@@ -1,0 +1,213 @@
+# Configuration pour l'import de fichiers
+# Mapping des colonnes Excel/CSV vers les champs de l'entité Escale
+# Règles de validation et de nettoyage des données
+
+mapping:
+  # Mapping des colonnes (index Excel -> nom champ)
+  columns:
+    - index: 0
+      field: prCode
+      required: true
+      trim: true
+      description: "Code PR"
+    - index: 1
+      field: prAn
+      required: true
+      trim: true
+      description: "Année PR"
+    - index: 2
+      field: portNum
+      required: true
+      trim: true
+      description: "Numéro port"
+    - index: 3
+      field: ddArrRade
+      required: false
+      type: date
+      format: "dd-MM-yy"
+      description: "Date arrivée rade"
+    - index: 4
+      field: ddhhEntree
+      required: false
+      type: datetime
+      format: "dd-MM-yy HH:mm"
+      description: "Date/heure entrée"
+    - index: 5
+      field: longArrivee
+      required: false
+      type: double
+      description: "Longueur arrivée"
+    - index: 6
+      field: largArrivee
+      required: false
+      type: double
+      description: "Largeur arrivée"
+    - index: 7
+      field: ddhhSysEntree
+      required: false
+      type: datetime
+      format: "dd-MM-yy HH:mm"
+      description: "Date/heure système entrée"
+    - index: 8
+      field: nomCapitaine
+      required: false
+      trim: true
+      description: "Nom capitaine"
+    - index: 9
+      field: tAirMax
+      required: false
+      type: double
+      description: "Température air max"
+    - index: 10
+      field: tEauArrivee
+      required: false
+      type: double
+      description: "Température eau arrivée"
+    - index: 11
+      field: ddhhSortie
+      required: false
+      type: datetime
+      format: "dd-MM-yy HH:mm"
+      description: "Date/heure sortie"
+    - index: 12
+      field: ddhhSysSortie
+      required: false
+      type: datetime
+      format: "dd-MM-yy HH:mm"
+      description: "Date/heure système sortie"
+    - index: 13
+      field: largSortie
+      required: false
+      type: double
+      description: "Largeur sortie"
+    - index: 14
+      field: longSortie
+      required: false
+      type: double
+      description: "Longueur sortie"
+    - index: 15
+      field: tEauSortie
+      required: false
+      type: double
+      description: "Température eau sortie"
+    - index: 16
+      field: numPasse
+      required: false
+      type: long
+      description: "Numéro passe"
+    - index: 17
+      field: nDecEnt
+      required: false
+      type: long
+      description: "Nombre décompte entrée"
+    - index: 18
+      field: sortie
+      required: false
+      type: boolean
+      description: "Sortie"
+    - index: 19
+      field: nDecSor
+      required: false
+      type: long
+      description: "Nombre décompte sortie"
+    - index: 20
+      field: mgnue
+      required: false
+      type: double
+      description: "MGNUE"
+    - index: 21
+      field: mgnus
+      required: false
+      type: double
+      description: "MGNUS"
+    - index: 22
+      field: ddhhEtd
+      required: false
+      type: datetime
+      format: "dd-MM-yy HH:mm"
+      description: "Date/heure ETD"
+    - index: 24
+      field: typescCode
+      required: false
+      trim: true
+      description: "Code type escale"
+    - index: 25
+      field: posteCode
+      required: false
+      trim: true
+      description: "Code poste"
+    - index: 26
+      field: posteQuaiCode
+      required: false
+      trim: true
+      description: "Code poste quai"
+    - index: 28
+      field: portNumProvenance
+      required: false
+      trim: true
+      description: "Port provenance"
+    - index: 29
+      field: portNumPortLointain
+      required: false
+      trim: true
+      description: "Port lointain"
+    - index: 30
+      field: ddhhFop
+      required: false
+      type: datetime
+      format: "dd-MM-yy HH:mm"
+      description: "Date/heure FOP"
+    - index: 31
+      field: cabs
+      required: false
+      type: long
+      description: "CABS"
+    - index: 32
+      field: cabe
+      required: false
+      type: long
+      description: "CABE"
+    - index: 33
+      field: tgr
+      required: false
+      type: double
+      description: "TGR"
+    - index: 34
+      field: cport
+      required: false
+      trim: true
+      description: "CPORT"
+    - index: 35
+      field: ddhhTgr
+      required: false
+      type: datetime
+      format: "dd-MM-yy HH:mm"
+      description: "Date/heure TGR"
+
+# Règles de validation globales
+validation:
+  # Clés uniques pour détecter les doublons
+  uniqueKeys:
+    - prCode
+    - prAn
+    - portNum
+  
+  # Règles de format
+  rules:
+    - field: prCode
+      pattern: "^[A-Z0-9]+$"
+      message: "Le code PR doit contenir uniquement des lettres majuscules et chiffres"
+    - field: prAn
+      min: 1900
+      max: 2100
+      message: "L'année PR doit être entre 1900 et 2100"
+    - field: portNum
+      pattern: "^[A-Z0-9]+$"
+      message: "Le numéro port doit contenir uniquement des lettres majuscules et chiffres"
+
+# Configuration CSV
+csv:
+  separator: ";"
+  encoding: "UTF-8"
+  hasHeader: true
+  skipEmptyLines: true

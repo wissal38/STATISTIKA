@@ -1,0 +1,2 @@
+SELECT COUNT(*) AS total, MIN(dd_arr_rade) AS min_date, MAX(dd_arr_rade) AS max_date FROM escales;
+SELECT id, pr_code, pr_an, port_num, dd_arr_rade, num_passeport, navire, nom_capitaine FROM escales ORDER BY id DESC LIMIT 60;

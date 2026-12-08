@@ -1,0 +1,12 @@
+<div class="kpi-header">
+  <button
+    type="button"
+    class="category-icon"
+    *ngFor="let category of categories"
+    [class.active]="category.key === activeCategory"
+    (click)="selectCategory(category.key)"
+  >
+    <span class="icon">{{ category.icon }}</span>
+    <span class="label">{{ category.label }}</span>
+  </button>
+</div>

@@ -1,0 +1,28 @@
+<div class="kpi-gauge">
+  <div class="gauge-container">
+    <svg class="gauge-svg" viewBox="0 0 200 100">
+      <!-- Background semi-circle -->
+      <path 
+        d="M 10 100 A 90 90 0 0 1 190 100" 
+        fill="none" 
+        stroke="#e5e7eb" 
+        stroke-width="20"
+        stroke-linecap="round"
+      />
+      <!-- Colored semi-circle based on value -->
+      <path 
+        d="M 10 100 A 90 90 0 0 1 190 100"
+        fill="none"
+        [attr.stroke]="color()"
+        stroke-width="20"
+        stroke-linecap="round"
+        [attr.stroke-dasharray]="percentage() * 2.83 + ' 283'"
+      />
+    </svg>
+    <div class="gauge-value">
+      <span class="value">{{ value | number: '1.0-1' }}</span>
+      <span class="percentage">{{ percentage() | number: '1.0-0' }}%</span>
+    </div>
+  </div>
+  <div class="gauge-label">{{ label }}</div>
+</div>

@@ -1,0 +1,128 @@
+@startuml
+title Diagramme de classes - Synthese Statistika
+hide methods
+skinparam classAttributeIconSize 0
+
+class Utilisateur {
+  id: Long
+  nom: String
+  email: String
+  role: Role
+}
+
+class Port {
+  id: Long
+  codePort: String
+  nomPort: String
+}
+
+enum Role {
+  ADMIN_DED
+  AGENT_PORT
+  SUPER_ADMIN
+}
+
+class Escale {
+  id: Long
+  ddArrRade: LocalDate
+  ddhhSortie: LocalDateTime
+  numPasseport: String
+}
+
+class Navire {
+  id: Long
+  nomNavire: String
+  imoNumber: String
+  typeNavire: TypeNavire
+}
+
+class PassagerVehicule {
+  id: Long
+  dateSaisie: LocalDate
+  nbrPassEmbarques: Integer
+  nbrPassDebarques: Integer
+}
+
+enum TypeNavire {
+  CARGO
+  FERRY
+  RO_PAX
+  TANKER
+  OTHER
+}
+
+class Consignataire {
+  id: Long
+  codeConsg: String
+  nomConsg: String
+}
+
+class Manifeste {
+  manId: Long
+  manNum: String
+  dateManifeste: LocalDate
+}
+
+class LigneManifeste {
+  lcId: Long
+  nbrColis: Integer
+  poidsBrut: Double
+  categMarchandise: String
+}
+
+class CodeNSH {
+  code: String
+  libelle: String
+}
+
+class TypeMarchandise {
+  code: String
+  libelle: String
+}
+
+class UniteCharge {
+  numEqui: String
+  tequipCode: String
+  tare: Double
+}
+
+class Kpi {
+  id: Long
+  codeKPI: String
+  libelle: String
+  valeur: Double
+  periodeDebut: LocalDate
+}
+
+class Rapport {
+  id: Long
+  titre: String
+  typeRapport: TypeRapport
+  dateGeneration: LocalDateTime
+}
+
+class LigneManifesteUniteCharge {
+  numEqui: String
+  numPlomb: String
+}
+
+Port "1" <-- "0..*" Utilisateur : rattache
+Port "1" <-- "0..*" Escale : accueille
+Navire "1" <-- "0..*" Escale : effectue
+Port "1" <-- "0..*" Kpi : concerne
+Port "0..1" <-- "0..*" Rapport : concerne
+Utilisateur "0..1" <-- "0..*" Rapport : genere
+Utilisateur "0..1" <-- "0..*" PassagerVehicule : saisit
+Escale "1" <-- "0..*" PassagerVehicule : concerne
+Escale "0..1" <-- "0..*" Manifeste : reference
+Consignataire "0..1" <-- "0..*" Manifeste : represente
+Manifeste "1" *-- "0..*" LigneManifeste : contient
+CodeNSH "0..1" <-- "0..*" LigneManifeste : classe
+TypeMarchandise "0..1" <-- "0..*" LigneManifeste : categorise
+LigneManifeste "1" *-- "0..*" LigneManifesteUniteCharge : detaille
+UniteCharge "0..1" <-- "0..*" LigneManifesteUniteCharge : identifie
+
+note right of Utilisateur
+  Le role determine les droits d'acces.
+end note
+@enduml

@@ -1,0 +1,103 @@
+<div class="kpi-dashboard" *ngIf="report">
+  <app-kpi-header (categorySelected)="onCategorySelected($event)"></app-kpi-header>
+
+  <!-- Semi-circular gauges for key indicators -->
+  <div class="gauges-section">
+    <h3 class="section-title">Key Indicators</h3>
+    <div class="gauges-grid">
+      <app-kpi-gauge
+        [value]="report.global.qualityScore"
+        [min]="0"
+        [max]="100"
+        label="Quality Score"
+      ></app-kpi-gauge>
+      <app-kpi-gauge
+        [value]="report.global.completenessRate"
+        [min]="0"
+        [max]="100"
+        label="Completeness Rate"
+      ></app-kpi-gauge>
+    </div>
+  </div>
+
+  <!-- Donut charts for numeric columns -->
+  <div class="donuts-section" *ngIf="numericColumns().length > 0">
+    <h3 class="section-title">Numeric Columns Analysis</h3>
+    <div class="donuts-grid">
+      @for (column of numericColumns(); track column.name) {
+        <div class="donut-item">
+          <app-kpi-donut
+            [percent]="column.metrics.missingPercent"
+            [label]="'Missing: ' + column.name"
+          ></app-kpi-donut>
+          <app-kpi-donut
+            [percent]="column.metrics.outliersPercent"
+            [label]="'Outliers: ' + column.name"
+          ></app-kpi-donut>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Bar charts for distribution per column -->
+  <div class="bar-charts-section" *ngIf="allColumns().length > 0">
+    <h3 class="section-title">Distribution per Column</h3>
+    <div class="bar-charts-grid">
+      @for (column of allColumns(); track column.name) {
+        <div class="bar-chart-item">
+          <div class="bar-chart-header">
+            <span class="column-name">{{ column.name }}</span>
+            <span class="column-type">{{ column.metrics.type }}</span>
+          </div>
+          <div class="bar-chart-bars">
+            <div class="bar-container">
+              <span class="bar-label">Missing</span>
+              <div class="bar-wrapper">
+                <div 
+                  class="bar bar-missing"
+                  [style.width.%]="column.metrics.missingPercent"
+                ></div>
+                <span class="bar-value">{{ column.metrics.missingPercent | number: '1.0-0' }}%</span>
+              </div>
+            </div>
+            @if (column.metrics.type === 'numeric') {
+              <div class="bar-container">
+                <span class="bar-label">Outliers</span>
+                <div class="bar-wrapper">
+                  <div 
+                    class="bar bar-outliers"
+                    [style.width.%]="column.metrics.outliersPercent"
+                  ></div>
+                  <span class="bar-value">{{ column.metrics.outliersPercent | number: '1.0-0' }}%</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Global metrics summary -->
+  <div class="summary-section">
+    <h3 class="section-title">Summary</h3>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <span class="summary-label">Total Rows</span>
+        <span class="summary-value">{{ report.global.totalRows }}</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Rows After Cleaning</span>
+        <span class="summary-value">{{ report.global.rowsAfterCleaning }}</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Duplicates Removed</span>
+        <span class="summary-value">{{ report.global.duplicatesRemoved }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="no-data" *ngIf="!report">
+  <p>No KPI report data available</p>
+</div>

@@ -1,0 +1,15 @@
+<div class="kpi-header">
+  <h2 class="header-title">KPI Dashboard</h2>
+  <div class="category-icons">
+    @for (category of categories; track category.name) {
+      <button 
+        class="category-icon" 
+        (click)="selectCategory(category.name)"
+        [attr.aria-label]="category.name"
+      >
+        <span class="icon">{{ category.icon }}</span>
+        <span class="label">{{ category.name }}</span>
+      </button>
+    }
+  </div>
+</div>

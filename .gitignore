@@ -1,0 +1,32 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Local databases and runtime data
+backend/data/
+*.db
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Build output and dependencies
+**/target/
+**/node_modules/
+**/.angular/
+**/dist/
+**/coverage/
+**/*.class
+*.log
+
+# Temporary diagnostics and generated responses
+.github/modernize/
+backend/tmp_login_check.py
+backend/request.json
+backend/*_response.json
+backend/test-manifeste-import.xlsx
+backend-stats.log

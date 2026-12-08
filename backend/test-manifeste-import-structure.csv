@@ -1,0 +1,46 @@
+# Test Manifeste Import File Structure
+# This file documents the expected Excel structure for the 4-sheet manifest import
+# Create an Excel file with 4 sheets named exactly as below
+
+# ============================================
+# SHEET 1: Manifestes
+# ============================================
+manNum,escaleRef,nPort,codeTypeMan,codeConsignataire,autCode,nbrLignes,dateDebut,dateFin,codeMaj,codeBureau,codeEntreprise,dateFopMan,codeConcessionnaire
+MAN001,97557,PORT001,IM,CNS001,AUTH001,5,2024-01-15,2024-01-16,MAJ,BUR01,ENT01,2024-01-15,CONC01
+MAN002,95164,PORT002,EX,CNS002,AUTH002,3,2024-01-20,2024-01-21,MAJ,BUR02,ENT02,2024-01-20,CONC02
+MAN003,95177,PORT003,IM,CNS003,AUTH003,4,2024-02-01,2024-02-02,MAJ,BUR03,ENT03,2024-02-01,CONC03
+
+# ============================================
+# SHEET 2: Lignes Manifestes
+# ============================================
+manNum,lmanId,typeMarchandise,codeNSH,poidsBrut,poidsNet,nbColis,unitePoids,categMarchandise,nomDestinataire
+MAN001,L001,HYD,27,50000,48000,1,TONNES,Combustibles,Client A
+MAN001,L002,CN,27,25000,23000,10,TONNES,Conteneurs,Client B
+MAN002,L001,TR,87,15000,14000,5,TONNES,Vehicules,Client C
+MAN003,L001,GENERAL,10,8000,7500,20,TONNES,General,Client D
+
+# ============================================
+# SHEET 3: Unites Charge
+# ============================================
+manNum,lmanId,numEqui,tequipCode,codeZone,codeTailleEq,tare,etat,dateEtat
+MAN001,L002,CONT001,20,A1,40,2500,OK,2024-01-15
+MAN001,L002,CONT002,20,A2,40,2600,OK,2024-01-15
+MAN002,L001,TRUCK001,TRL,B1,STD,5000,OK,2024-01-20
+MAN003,L001,PALLET001,PAL,C1,STD,100,OK,2024-02-01
+
+# ============================================
+# SHEET 4: Passagers
+# ============================================
+escaleRef,numPasseport,nom,prenoms,dateNaissance,nationalite,typePassager,sexe
+97557,PASS001,DUPONT,Jean,1980-05-15,FR,TRANSIT,M
+95164,PASS002,SMITH,John,1975-08-20,US,EMBARQUEMENT,F
+95177,PASS003,MULLER,Hans,1985-12-10,DE,TRANSIT,M
+
+# ============================================
+# NOTES:
+# ============================================
+# - escaleRef should match existing escale NUM_PASSE or PR_CODE values
+# - typeMarchandise should match seeded TypeMarchandise codes (HYD, CN, TR, GENERAL, etc.)
+# - codeNSH should match seeded CodeNSH codes (27, 87, 10, etc.)
+# - Sheet names must be exactly: "Manifestes", "Lignes Manifestes", "Unites Charge", "Passagers"
+# - Column names can use aliases (e.g., man_num, manNum, MAN_NUM all map to manNum)

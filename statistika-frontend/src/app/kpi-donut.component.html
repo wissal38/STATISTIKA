@@ -1,0 +1,34 @@
+<div class="donut-widget">
+  <div class="donut-chart-wrapper">
+    <svg
+      [attr.width]="viewSize"
+      [attr.height]="viewSize"
+      [attr.viewBox]="'0 0 ' + viewSize + ' ' + viewSize"
+    >
+      <circle
+        class="donut-track"
+        [attr.cx]="viewSize / 2"
+        [attr.cy]="viewSize / 2"
+        [attr.r]="radius"
+        [attr.stroke-width]="strokeWidth"
+        [attr.stroke]="trackColor"
+        fill="none"
+      ></circle>
+      <circle
+        class="donut-progress"
+        [attr.cx]="viewSize / 2"
+        [attr.cy]="viewSize / 2"
+        [attr.r]="radius"
+        [attr.stroke-width]="strokeWidth"
+        [attr.stroke]="color"
+        fill="none"
+        stroke-linecap="round"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="dashOffset"
+        [attr.transform]="'rotate(-90 ' + (viewSize / 2) + ' ' + (viewSize / 2) + ')'"
+      ></circle>
+    </svg>
+    <div class="donut-center-value" [style.color]="color">{{ clampedPercent }}%</div>
+  </div>
+  <div class="donut-label">{{ label }}</div>
+</div>

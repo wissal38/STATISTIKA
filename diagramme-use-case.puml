@@ -1,0 +1,59 @@
+@startuml
+title Diagramme de cas d'utilisation - Statistika
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Utilisateur" as User
+actor "Administrateur" as Admin
+actor "Agent de port" as Agent
+
+Admin --|> User
+Agent --|> User
+
+rectangle "Application Statistika" {
+  usecase "Consulter les comptes" as UC_Comptes
+  usecase "Se connecter" as UC_Login
+  usecase "Renouveler la session" as UC_Refresh
+  usecase "Se deconnecter" as UC_Logout
+
+  usecase "Consulter le tableau de bord\net filtrer les KPI" as UC_Dashboard
+  usecase "Consulter les indicateurs\noperationnels" as UC_Kpis
+  usecase "Analyser un fichier KPI" as UC_Analyse
+  usecase "Generer des statistiques" as UC_Stats
+
+  usecase "Importer des donnees\nd'escales" as UC_Escales
+  usecase "Importer un fichier\navec periode" as UC_Import
+  usecase "Importer un manifeste" as UC_Manifeste
+
+  usecase "Consulter le trafic\nmarchandises" as UC_Marchandises
+  usecase "Consulter le trafic\nconteneurs" as UC_Conteneurs
+  usecase "Consulter le trafic UR" as UC_UR
+  usecase "Consulter le trafic\npassagers" as UC_Passagers
+  usecase "Saisir les donnees\nde passagers" as UC_Saisie
+  usecase "Consulter les ports" as UC_Ports
+}
+
+User --> UC_Login
+User --> UC_Refresh
+User --> UC_Logout
+Admin --> UC_Comptes
+User --> UC_Dashboard
+User --> UC_Kpis
+User --> UC_Analyse
+User --> UC_Stats
+User --> UC_Escales
+User --> UC_Import
+User --> UC_Manifeste
+User --> UC_Marchandises
+User --> UC_Conteneurs
+User --> UC_UR
+User --> UC_Passagers
+User --> UC_Saisie
+User --> UC_Ports
+
+note bottom of UC_Dashboard
+  L'agent de port consulte les donnees
+  associees a son port; l'administrateur
+  peut choisir un port.
+end note
+@enduml

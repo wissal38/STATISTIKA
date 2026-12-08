@@ -1,0 +1,13 @@
+import:
+  entity: escale
+  required_fields:
+    - code_navire
+    - date_arrivee
+    - port
+  mapping:
+    "Nom Navire": code_navire
+    "Date Arrivée": date_arrivee
+    "Port": port
+  cleaning:
+    trim_strings: true
+    date_format: "dd/MM/yyyy"
